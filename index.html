@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>探索自己溝通風格 - 職場對話解鎖力</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        
+        :root {
+            --bg-light: #f3f5ff; /* 淡紫藍色背景 */
+            --text-dark: #1e1b4b; /* 深紫藍色文字 */
+            --primary: #6366f1;
+            --accent: #4338ca;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 針對 iOS 優化：移除觸控後的持續狀態 */
+        .option-btn {
+            background: white;
+            transition: background-color 0.2s, transform 0.1s;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        @media (hover: hover) {
+            .option-btn:hover {
+                background-color: #f8faff;
+                border-color: var(--primary);
+            }
+        }
+
+        .option-btn:active {
+            background-color: #e0e7ff !important;
+            transform: scale(0.97);
+        }
+
+        .transition-wrapper {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-md mx-auto">
+        <!-- 開始畫面 -->
+        <div id="start-screen" class="text-center py-10">
+            <div class="mb-6">
+                <div class="inline-block p-4 rounded-full bg-indigo-100 mb-4 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-black mb-2 text-indigo-950">探索自己溝通風格</h1>
+                <p class="text-indigo-600 text-lg font-bold">職場對話解鎖力</p>
+                <div class="mt-4 px-5 py-1.5 inline-block bg-indigo-200 text-indigo-900 text-xs font-black rounded-full uppercase tracking-widest">
+                    向上溝通 ✕ 平行溝通
+                </div>
+            </div>
+            
+            <div class="glass-card p-6 mb-8 text-left border-2 border-indigo-50">
+                <h2 class="text-lg font-bold mb-3 text-indigo-800">測驗說明：</h2>
+                <ul class="space-y-3 text-indigo-900/80 text-sm leading-relaxed">
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-indigo-400 rounded-full"></span>
+                        <span>共 15 題，專為向上與平行溝通設計。</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-indigo-400 rounded-full"></span>
+                        <span>請直覺作答，不要過度思考。</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-indigo-400 rounded-full"></span>
+                        <span>結果包含雷達圖、強項分析與具體建議。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full py-5 bg-indigo-600 text-white text-xl font-black rounded-2xl shadow-xl shadow-indigo-200 active:bg-indigo-800 transition-colors">
+                立即開始測驗
+            </button>
+        </div>
+
+        <!-- 測驗進行中 -->
+        <div id="quiz-screen" class="hidden">
+            <div class="flex items-center gap-4 mb-6">
+                <!-- 返回按鈕 -->
+                <button id="back-btn" onclick="goBack()" class="flex-shrink-0 opacity-0 pointer-events-none transition-all duration-200 flex items-center justify-center w-10 h-10 rounded-full bg-white border border-indigo-200 text-indigo-600 shadow-sm active:scale-90">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                
+                <div class="flex-1">
+                    <div class="flex justify-between items-center mb-1">
+                        <span id="progress-text" class="text-indigo-800 font-black text-xs">進度 1/15</span>
+                        <span id="percentage-text" class="text-indigo-400 font-bold text-xs">0%</span>
+                    </div>
+                    <div class="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
+                        <div id="progress-fill" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="question-wrapper" class="transition-wrapper">
+                <div id="question-container"></div>
+            </div>
+        </div>
+
+        <!-- 結果畫面 -->
+        <div id="result-screen" class="hidden pb-12">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-black text-indigo-950">溝通風格分析報告</h2>
+                <p class="text-indigo-600 text-sm font-bold">專為您量身打造的職場溝通指南</p>
+            </div>
+            
+            <div class="glass-card p-4 mb-6 bg-white shadow-lg">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <div id="result-content" class="space-y-6"></div>
+
+            <button onclick="location.reload()" class="w-full py-4 mt-8 bg-white text-indigo-700 font-black rounded-2xl border-2 border-indigo-200 shadow-sm active:scale-95 transition-transform">
+                重新測驗
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "當主管交辦一個目標模糊的任務時，你會？", options: [{t:"直接詢問主管期待的成果與期限。",type:"D"}, {t:"展現熱情，討論任務的影響力。",type:"I"}, {t:"先答應，觀察主管風格再微調。",type:"S"}, {t:"要求提供範本或具體數據指標。",type:"C"}] },
+            { q: "需要其他部門配合進度，但對方表現消極時？", options: [{t:"直接聯繫對方主管尋求支援。",type:"D"}, {t:"找對方喝杯咖啡建立私誼。",type:"I"}, {t:"詢問困難點並思考如何配合。",type:"S"}, {t:"寄出附件詳細的正式催辦郵件。",type:"C"}] },
+            { q: "主管在會議中提出一個你認為不可行的方向時？", options: [{t:"當面指出缺點並提替代方案。",type:"D"}, {t:"先附和，再找機會聊創意可能。",type:"I"}, {t:"私下再溫和地反映個人疑慮。",type:"S"}, {t:"拿出數據證明可行性堪憂。",type:"C"}] },
+            { q: "同事在合作過程中出錯，影響到你的進度時？", options: [{t:"要求立即修正並強調後果。",type:"D"}, {t:"幽默提醒，保持友好的氣氛。",type:"I"}, {t:"主動協助處理以維持和諧。",type:"S"}, {t:"記錄錯誤環節並建立檢核機制。",type:"C"}] },
+            { q: "向高層匯報專案時，你的簡報重點？", options: [{t:"重點摘要與需要的決策支援。",type:"D"}, {t:"精彩案例分享與團隊故事。",type:"I"}, {t:"強調進度穩定與運作良好。",type:"S"}, {t:"完整數據圖表與風險評估。",type:"C"}] },
+            { q: "跨部門會議中，你扮演的角色？", options: [{t:"主導會議節奏，推動共識。",type:"D"}, {t:"活躍氣氛，鼓勵發表意見。",type:"I"}, {t:"記錄意見，確保每人被照顧到。",type:"S"}, {t:"關注流程細節，確保合規。",type:"C"}] },
+            { q: "主管批評你的表現時，你的反應？", options: [{t:"接受並詢問合格的具體標準。",type:"D"}, {t:"解釋苦衷並承諾下次更亮眼。",type:"I"}, {t:"默默努力改進，避開衝突。",type:"S"}, {t:"要求給予具體的錯誤清單。",type:"C"}] },
+            { q: "其他部門想插單你的排程時？", options: [{t:"除非主管交辦，否則一律以現有優先級為準。",type:"D"}, {t:"看在對方的面子上，試著協調出一個折衷的時間。",type:"I"}, {t:"不好意思拒絕，只好犧牲自己的休息時間處理。",type:"S"}, {t:"請對方填寫正式需求單，由系統或流程決定順序。",type:"C"}] },
+            { q: "你希望主管能多給你一些資源時，你會？", options: [{t:"直接列出投資回報率 (ROI)，證明資源投入後的效果。",type:"D"}, {t:"描繪資源到位後能帶來的華麗成果，激發主管興趣。",type:"I"}, {t:"強調目前人手不足已影響到穩定，請求適度支援。",type:"S"}, {t:"提供詳細的預算編列與資源分配計劃書。",type:"C"}] },
+            { q: "在與同事討論新專案的分工時？", options: [{t:"強勢拿走最核心的任務，並分配剩餘事項給他人。",type:"D"}, {t:"提議大家用更有趣的方式分工，強調協作愉快。",type:"I"}, {t:"詢問大家的偏好，自願承擔最枯燥但穩定的部分。",type:"S"}, {t:"根據每個人的專業職能進行邏輯性的最適分配。",type:"C"}] },
+            { q: "如果主管是細節控 (Micro-management)？", options: [{t:"找機會直接溝通，要求給予更多授權與空間。",type:"D"}, {t:"用輕鬆幽默的方式提醒主管，自己可以處理得很好。",type:"I"}, {t:"配合主管的要求，定時主動回報以獲取信任。",type:"S"}, {t:"主動提供比主管要求的更詳細的報表，封住其疑慮。",type:"C"}] },
+            { q: "如果同事在背後對你的工作指指點點時？", options: [{t:"當面找對方把事情說清楚，不容許影響工作。",type:"D"}, {t:"用社交手段將敵意化為盟友。",type:"I"}, {t:"避開衝突，做好自己的事。",type:"S"}, {t:"整理事實，必要時向上反映。",type:"C"}] },
+            { q: "向主管爭取加薪或升遷時？", options: [{t:"列舉業績貢獻，開門見山談條件。",type:"D"}, {t:"談論忠誠感與未來發展潛力。",type:"I"}, {t:"強調長期對團隊穩定的貢獻。",type:"S"}, {t:"準備薪資報告與 KPI 達成表。",type:"C"}] },
+            { q: "傳承經驗給新同事時？", options: [{t:"給 SOP 清單，讓其自行研究。",type:"D"}, {t:"帶他吃飯，聊天中傳遞經驗。",type:"I"}, {t:"手把手教學直到對方上手。",type:"S"}, {t:"提供完整文檔並要求詳讀。",type:"C"}] },
+            { q: "當團隊面臨重大改革，溝通氛圍緊張時？", options: [{t:"成為領頭羊，帶領衝破困局。",type:"D"}, {t:"舉辦活動緩解大家的焦慮感。",type:"I"}, {t:"關注同事情緒，充當避風港。",type:"S"}, {t:"分析利弊並制定標準化程序。",type:"C"}] }
+        ];
+
+        let currentIdx = 0;
+        let scores = { D: 0, I: 0, S: 0, C: 0 };
+        let history = []; 
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const wrapper = document.getElementById('question-wrapper');
+            const container = document.getElementById('question-container');
+            const backBtn = document.getElementById('back-btn');
+            const q = questions[currentIdx];
+
+            if (currentIdx > 0) {
+                backBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'translateY(-10px)';
+
+            setTimeout(() => {
+                container.innerHTML = "";
+                container.offsetHeight; 
+
+                const html = `
+                    <div class="mb-5 text-center">
+                        <span class="inline-block bg-indigo-700 text-white text-xs px-4 py-1.5 rounded-full font-black shadow-md uppercase">進度 ${currentIdx + 1} / 15</span>
+                    </div>
+                    <div class="glass-card p-6 mb-6 min-h-[140px] flex items-center justify-center text-center border-2 border-indigo-100">
+                        <h3 class="text-xl font-bold leading-relaxed text-indigo-950">${currentIdx + 1}. ${q.q}</h3>
+                    </div>
+                    <div class="space-y-3">
+                        ${q.options.map((opt, i) => `
+                            <button onclick="handleAnswer('${opt.type}')" 
+                                    class="option-btn w-full p-4 text-left rounded-2xl shadow-sm border-2 border-transparent flex items-center gap-4">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-50 border border-indigo-200 flex items-center justify-center text-sm font-black text-indigo-600">
+                                    ${String.fromCharCode(65 + i)}
+                                </span>
+                                <span class="flex-1 text-indigo-900 font-bold text-sm">${opt.t}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+
+                requestAnimationFrame(() => {
+                    container.innerHTML = html;
+                    window.scrollTo(0, 0);
+                    requestAnimationFrame(() => {
+                        wrapper.style.opacity = '1';
+                        wrapper.style.transform = 'translateY(0)';
+                    });
+                });
+
+                const progressPercent = Math.round(((currentIdx + 1) / 15) * 100);
+                document.getElementById('progress-text').innerText = `進度 ${currentIdx + 1}/15`;
+                document.getElementById('percentage-text').innerText = `${progressPercent}%`;
+                document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+            }, 150);
+        }
+
+        function handleAnswer(type) {
+            scores[type]++;
+            history.push(type); 
+            currentIdx++;
+            
+            if (currentIdx < questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function goBack() {
+            if (currentIdx > 0) {
+                const lastType = history.pop(); 
+                scores[lastType]--; 
+                currentIdx--; 
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const sorted = Object.keys(scores).sort((a,b) => scores[b] - scores[a]);
+            const mainType = sorted[0];
+            
+            const data = {
+                D: { 
+                    title: "支配型 Dominance", 
+                    icon: "🦁", 
+                    color: "#1e1b4b", 
+                    analysis: "您在溝通中展現了極強的效率感與決斷力。您傾向直接切入重點，對於解決問題有著天生的熱情。",
+                    strengths: ["快速決策且抗壓性極高", "目標導向，能推動團隊進度", "直言不諱，溝通成本低"],
+                    upward: "向上溝通時：主管重視結論。建議直接報告最終成果，並提供兩到三個可行的方案供決策。",
+                    parallel: "平行溝通時：建議在要求進度時多加上『請、謝謝』，並說明此項請求對整體的價值。"
+                },
+                I: { 
+                    title: "影響型 Influence", 
+                    icon: "🦜", 
+                    color: "#4f46e5", 
+                    analysis: "您是職場中的情感催化劑。您擅長用熱情與願景打動他人，重視人際互動與氛圍。",
+                    strengths: ["具備極佳的感染力與說服力", "擅長跨部門協調與人脈建立", "能提升團隊士氣並激發創意"],
+                    upward: "向上溝通時：建議在分享願景之餘，準備具體的數據支持與執行計畫，增加專業感。",
+                    parallel: "平行溝通時：口頭溝通後建議補上文字摘要，確保雙方對待辦事項的認知一致。"
+                },
+                S: { 
+                    title: "穩健型 Steadiness", 
+                    icon: "🐨", 
+                    color: "#6366f1", 
+                    analysis: "您是團隊中最可靠的支柱。您重視穩定的流程與和諧的人際關係，能冷靜支持他人。",
+                    strengths: ["極佳的傾聽者與協調者", "執行細節穩定，錯誤率低", "能有效緩解團隊衝突"],
+                    upward: "向上溝通時：建議勇敢表達隱憂。您的細緻觀察往往能幫主管避開忽略的風險。",
+                    parallel: "平行溝通時：要學會設立界線，不要因為怕衝突而承擔過多的工作量。"
+                },
+                C: { 
+                    title: "分析型 Conscientiousness", 
+                    icon: "🦉", 
+                    color: "#312e81", 
+                    analysis: "您追求卓越與精確。您相信事實、數據與邏輯，凡事都有標準化的作業程序。",
+                    strengths: ["邏輯慎密，能發現細微漏洞", "重視品質控管，成果精準", "深謀慮，能制定完善計畫"],
+                    upward: "向上溝通時：建議先講大結論。避免在過多數據中讓主管失去焦點，除非主管主動詢問。",
+                    parallel: "平行溝通時：避免給人冷淡印象。指出錯誤前先肯定對方努力，以專業見解引導改進。"
+                }
+            };
+
+            const info = data[mainType];
+            
+            document.getElementById('result-content').innerHTML = `
+                <div class="text-center p-6 glass-card bg-white/50 mb-6">
+                    <div class="text-7xl mb-4 drop-shadow-lg">${info.icon}</div>
+                    <h3 class="text-3xl font-black text-indigo-900 mb-2">${info.title}</h3>
+                    <p class="text-indigo-800 font-bold leading-relaxed px-2">「 ${info.analysis} 」</p>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-black text-indigo-900 text-lg flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
+                        您的三大核心優勢
+                    </h4>
+                    <div class="grid gap-3">
+                        ${info.strengths.map(s => `
+                            <div class="p-3 bg-white border border-indigo-100 rounded-xl flex items-center gap-3 shadow-sm">
+                                <span class="text-indigo-500 font-black">✓</span>
+                                <span class="text-indigo-950 font-bold text-sm">${s}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="space-y-4 mt-8">
+                    <h4 class="font-black text-indigo-900 text-lg flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
+                        建議溝通作法
+                    </h4>
+                    <div class="glass-card p-5 bg-indigo-900 text-white shadow-xl">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">⬆</span>
+                            <h5 class="font-black text-indigo-100">向上溝通策略 (Upward)</h5>
+                        </div>
+                        <p class="text-indigo-50 text-sm leading-relaxed">${info.upward}</p>
+                    </div>
+                    <div class="glass-card p-5 border-2 border-indigo-200 bg-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">↔</span>
+                            <h5 class="font-black text-indigo-900">平行溝通策略 (Lateral)</h5>
+                        </div>
+                        <p class="text-indigo-800 text-sm leading-relaxed">${info.parallel}</p>
+                    </div>
+                </div>
+            `;
+
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['D 支配型', 'I 影響型', 'S 穩健型', 'C 分析型'],
+                    datasets: [{
+                        label: '得分分佈',
+                        data: [scores.D, scores.I, scores.S, scores.C],
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: '#4338ca',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#4338ca',
+                        pointBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 10,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(99, 102, 241, 0.1)' },
+                            angleLines: { color: 'rgba(99, 102, 241, 0.1)' },
+                            pointLabels: { 
+                                font: { size: 14, weight: 'bold' }, 
+                                color: '#1e1b4b' 
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
